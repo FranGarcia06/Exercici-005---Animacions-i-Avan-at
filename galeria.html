@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercici 005 - Galeria (Animacions)</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Open-Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+
+    <link rel="stylesheet" href="estils.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="brand">Exercici 005</a>
+        <div class="nav-links">
+            <a href="index.html" class="nav-item">Home</a>
+            <a href="galeria.html" class="nav-item active">Galeria</a>
+            <a href="guia-estil.html" class="nav-item">Guia d'Estil</a>
+        </div>
+    </nav>
+
+    <main>
+        <section id="galeria" class="page-content">
+            <h1 style="text-align: center; margin-bottom: 2rem;">Laboratori d'Animacions</h1>
+            
+            <div class="anim-container">
+                <div style="text-align:center;">
+                    <h3>Loader CSS</h3>
+                    <br>
+                    <div class="loader"></div>
+                </div>
+
+                <div style="text-align:center;">
+                    <h3>Seqüència Complexa</h3>
+                    <p style="margin-bottom:1rem; font-size:0.9rem;">(Transform + Opacity + Color)</p>
+                    <div class="main-anim-box"></div>
+                </div>
+
+                <div style="width:100%; display:flex; flex-direction:column; align-items:center; gap:2rem;">
+                    <h3>Fes Scroll per veure l'efecte (view())</h3>
+                    
+                    <div style="height: 50vh; background: #fafafa; width:100%; display:grid; place-items:center; color:#999;">
+                        ↓ Segueix baixant ↓
+                    </div>
+
+                    <div class="scroll-section">Scroll Block 1</div>
+                    <div class="scroll-section">Scroll Block 2</div>
+                    <div class="scroll-section">Scroll Block 3</div>
+                    
+                    <div style="height: 20vh;"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>

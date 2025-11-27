@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercici 005 - Home (Transicions)</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Open-Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+
+    <link rel="stylesheet" href="estils.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="brand">Exercici 005</a>
+        <div class="nav-links">
+            <a href="index.html" class="nav-item active">Home</a>
+            <a href="galeria.html" class="nav-item">Galeria</a>
+            <a href="guia-estil.html" class="nav-item">Guia d'Estil</a>
+        </div>
+    </nav>
+
+    <main>
+        <section id="home" class="page-content">
+            <header class="hero">
+                <h1>Mastering Transitions</h1>
+                <p>Explorant el moviment suau amb CSS pur</p>
+                <a href="#cards" class="btn-action">
+                    Començar <span class="material-icons-outlined">arrow_forward</span>
+                </a>
+            </header>
+
+            <section class="cards-section" id="cards">
+                <article class="card card-1">
+                    <div class="card-img"></div>
+                    <div class="card-content">
+                        <h3>Transició Suau</h3>
+                        <p>Efecte 'ease'. Canvi d'escala i ombra al passar el ratolí.</p>
+                    </div>
+                </article>
+
+                <article class="card card-2">
+                    <div class="card-img"></div>
+                    <div class="card-content">
+                        <h3>Efecte Rebot</h3>
+                        <p>Timing personalitzat amb cubic-bezier per un efecte elàstic.</p>
+                    </div>
+                </article>
+
+                <article class="card card-3">
+                    <div class="card-img"></div>
+                    <div class="card-content">
+                        <h3>Canvi Constant</h3>
+                        <p>Velocitat lineal constant sense acceleració.</p>
+                    </div>
+                </article>
+            </section>
+
+            <ul class="secondary-menu">
+                <a href="#" class="sec-link">Serveis</a>
+                <a href="#" class="sec-link">Projectes</a>
+                <a href="#" class="sec-link">Contacte</a>
+            </ul>
+        </section>
+    </main>
+
+</body>
+</html>

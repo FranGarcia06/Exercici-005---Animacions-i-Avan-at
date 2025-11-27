@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercici 005 - Guia d'Estil</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Open-Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+
+    <link rel="stylesheet" href="estils.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="brand">Exercici 005</a>
+        <div class="nav-links">
+            <a href="index.html" class="nav-item">Home</a>
+            <a href="galeria.html" class="nav-item">Galeria</a>
+            <a href="guia-estil.html" class="nav-item active">Guia d'Estil</a>
+        </div>
+    </nav>
+
+    <main>
+        <section id="guia-estil" class="page-content">
+            <h1 style="margin-bottom: 2rem;">Guia d'Estil Visual</h1>
+            
+            <div class="guide-grid">
+                
+                <article class="guide-section">
+                    <h2>Tipografia (Google Fonts)</h2>
+                    <div class="type-sample">
+                        <h1>H1. Montserrat Bold 700 - Títol Principal</h1>
+                        <h2>H2. Montserrat Regular 400 - Subtítol de secció</h2>
+                        <h3>H3. Open Sans SemiBold 600 - Encapçalament menor</h3>
+                        <p>
+                            <strong>P. Body Text (Open Sans).</strong> Lorem ipsum dolor sit amet, consectetur adipiscing elit. 
+                            L'alçada de línia és 1.6 per millorar la llegibilitat. Aquest text demostra 
+                            el contrast i el ritme vertical.
+                        </p>
+                    </div>
+                    
+                    <div class="baseline-test">
+                        <span class="material-icons-outlined">info</span>
+                        <span>Alineació correcta: Icona i text a la línia base.</span>
+                    </div>
+                </article>
+
+                <article class="guide-section">
+                    <h2>Material Icons (Outlined)</h2>
+                    <div class="icon-showcase">
+                        <div class="icon-box">
+                            <span class="material-icons-outlined md-18">settings</span>
+                            <p>18px</p>
+                        </div>
+                        <div class="icon-box">
+                            <span class="material-icons-outlined md-36">favorite</span>
+                            <p>36px</p>
+                        </div>
+                        <div class="icon-box">
+                            <span class="material-icons-outlined md-48">verified</span>
+                            <p>48px + Color</p>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 2rem;">
+                        <a href="#" class="btn-icon">
+                            <span class="material-icons-outlined">download</span> Descarregar PDF
+                        </a>
+                    </div>
+                </article>
+
+                <article class="guide-section">
+                    <h2>Paleta de Colors</h2>
+                    <table class="color-table">
+                        <thead>
+                            <tr>
+                                <th>Mostra</th>
+                                <th>Nom</th>
+                                <th>HEX</th>
+                                <th>RGB</th>
+                                <th>HSL</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="color-swatch" style="background:var(--primary)"></span></td>
+                                <td>Primary</td>
+                                <td>#2C3E50</td>
+                                <td>44, 62, 80</td>
+                                <td>210°, 29%, 24%</td>
+                            </tr>
+                            <tr>
+                                <td><span class="color-swatch" style="background:var(--accent)"></span></td>
+                                <td>Accent</td>
+                                <td>#E74C3C</td>
+                                <td>231, 76, 60</td>
+                                <td>6°, 78%, 57%</td>
+                            </tr>
+                            <tr>
+                                <td><span class="color-swatch" style="background:rgba(231,76,60,0.5)"></span></td>
+                                <td>Accent Alpha</td>
+                                <td>-</td>
+                                <td>rgba(231, 76, 60, 0.5)</td>
+                                <td>-</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </article>
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>

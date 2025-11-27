@@ -1,0 +1,445 @@
+/* --- VARIABLES GLOBALS --- */
+:root {
+    --primary: #2c3e50;
+    --accent: #e74c3c;
+    --bg-light: #f8f9fa;
+    --glass-bg: rgba(255, 255, 255, 0.85);
+    --text-main: #333;
+    --font-title: 'Montserrat', sans-serif;
+    --font-body: 'Open Sans', sans-serif;
+    --nav-height: 70px;
+}
+
+/* --- RESET & BASE --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--text-main);
+    background-color: var(--bg-light);
+    /* Línia eliminada per l'eliminació de la SPA: overflow-x: hidden; */
+}
+
+/* --- NAVBAR STICKY & GLASS EFFECT --- */
+.navbar {
+    position: sticky;
+    top: 0;
+    height: var(--nav-height);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 2rem;
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px); /* Safari */
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    z-index: 1000;
+}
+
+.brand {
+    font-family: var(--font-title);
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: var(--primary);
+    text-decoration: none; /* Afegit per si el brand és un <a> */
+}
+
+.nav-links {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+}
+
+/* Estils dels enllaços (reals) */
+.nav-item {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--text-main);
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    transition: color 0.3s ease, background-color 0.3s ease;
+    border-bottom: 2px solid transparent; /* Per mantenir la línia activa */
+}
+
+.nav-item:hover {
+    color: var(--accent);
+    background-color: rgba(231, 76, 60, 0.1);
+}
+
+/* Estat Actiu per a la pàgina actual (cal aplicar manualment la classe .active al fitxer HTML) */
+.nav-item.active {
+    color: var(--accent);
+    border-bottom: 2px solid var(--accent);
+    background-color: transparent; /* Mantenim net */
+}
+
+/* Lógica de Visualització de Pàgines */
+.page-content {
+    /* La majoria d'aquests estils ara s'apliquen directament al <main> en el nou model de multipàgina */
+    min-height: calc(100vh - var(--nav-height));
+    padding: 2rem;
+    animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Els selectores d'inputs ocults han estat eliminats */
+
+/* --- PÀGINA 1: TRANSICIONS (HOME) --- */
+.hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 4rem 0;
+    gap: 1.5rem;
+}
+
+.hero h1 {
+    font-family: var(--font-title);
+    font-size: 3rem;
+    color: var(--primary);
+}
+
+.btn-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.8rem 1.5rem;
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-family: var(--font-title);
+    font-weight: 700;
+    text-transform: uppercase;
+    /* Transició simple */
+    transition: transform 0.2s ease, background-color 0.3s;
+    text-decoration: none; /* Per si el botó és un enllaç */
+}
+
+.btn-action:hover {
+    transform: translateY(-2px);
+    background-color: var(--accent);
+}
+
+.cards-section {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin-top: 3rem;
+}
+
+.card {
+    width: 300px;
+    height: 400px;
+    background-color: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    position: relative;
+    cursor: pointer;
+    /* Propietats que canviaran */
+    transition-property: transform, box-shadow, background-color;
+    transition-duration: 0.4s;
+}
+
+/* Imatge canviant amb opacitat */
+.card-img {
+    height: 60%;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+ 
+/* Imatge 1 (Default) */
+.card-img::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url('https://images.unsplash.com/photo-1579546929518-9e396f3cc809?w=500&q=80'); /* Gradient abstracte */
+    background-size: cover;
+    transition: opacity 0.5s ease;
+}
+ 
+/* Imatge 2 (Hover) */
+.card-img::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url('https://images.unsplash.com/photo-1557683316-973673baf926?w=500&q=80'); /* Altre gradient */
+    background-size: cover;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.card-content {
+    padding: 1.5rem;
+}
+
+/* HOVER STATES */
+.card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+    background-color: #fff8f8; /* Canvi subtil de color de fons */
+}
+
+.card:hover .card-img::after {
+    opacity: 1;
+}
+
+/* Diferents Timing Functions */
+.card-1 { transition-timing-function: ease; }
+.card-2 { transition-timing-function: cubic-bezier(0.68, -0.55, 0.27, 1.55); /* Bounce effect */ }
+.card-3 { transition-timing-function: linear; }
+
+/* Menú secundari */
+.secondary-menu {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-top: 4rem;
+    list-style: none;
+}
+
+.sec-link {
+    font-size: 1.1rem;
+    color: var(--text-main);
+    /* Transició de color i espaiat de lletres */
+    transition: color 0.3s, letter-spacing 0.3s;
+    cursor: pointer;
+    text-decoration: none; /* Per si el botó és un enllaç */
+}
+
+.sec-link:hover {
+    color: var(--accent);
+    letter-spacing: 2px;
+}
+
+
+/* --- PÀGINA 2: ANIMACIONS (GALERIA) --- */
+.anim-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4rem;
+    padding: 2rem;
+}
+
+/* 1. Loader CSS */
+.loader {
+    width: 50px;
+    height: 50px;
+    border: 5px solid #f3f3f3;
+    border-top: 5px solid var(--accent);
+    border-radius: 50%;
+    /* Animació infinita */
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* 2. Peça Animada Principal */
+.main-anim-box {
+    width: 100px;
+    height: 100px;
+    background-color: var(--primary);
+    border-radius: 10px;
+    /* Keyframes complexos */
+    animation: morphAndBounce 3s ease-in-out infinite alternate;
+}
+
+@keyframes morphAndBounce {
+    0% {
+        transform: translateX(-100px) rotate(0deg);
+        background-color: var(--primary);
+        border-radius: 10px;
+    }
+    50% {
+        transform: translateX(0) scale(1.5) rotate(180deg);
+        background-color: var(--accent);
+        border-radius: 50%;
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateX(100px) rotate(360deg);
+        background-color: var(--primary);
+        border-radius: 10px;
+    }
+}
+
+/* 3. Scroll Reveal amb animation-timeline */
+.scroll-section {
+    width: 100%;
+    max-width: 600px;
+    height: 300px;
+    margin: 2rem 0;
+    background: linear-gradient(45deg, #eee, #ddd);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 1.5rem;
+    border-radius: 12px;
+    
+    /* Animació per defecte (Scroll-driven) */
+    animation: revealOnScroll linear both;
+    animation-timeline: view();
+    animation-range: entry 20% cover 40%;
+}
+
+@keyframes revealOnScroll {
+    from {
+        opacity: 0;
+        transform: translateY(100px) scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Fallback obligatori per a navegadors sense suport */
+@supports not (animation-timeline: view()) {
+    .scroll-section {
+        animation: none;
+        opacity: 1;
+        transform: none;
+        border: 2px dashed var(--accent); /* Indicador visual de fallback */
+    }
+    .scroll-section::after {
+        content: ' (Fallback Mode)';
+        font-size: 0.8rem;
+    }
+}
+
+/* --- PÀGINA 3: GUIA D'ESTIL --- */
+.guide-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.guide-section h2 {
+    border-bottom: 2px solid var(--primary);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.5rem;
+    font-family: var(--font-title);
+}
+
+/* Tipografia */
+.type-sample h1 { font-weight: 700; line-height: 1.2; }
+.type-sample h2 { font-weight: 400; line-height: 1.3; }
+.type-sample p { line-height: 1.6; letter-spacing: 0.02em; max-width: 60ch; }
+ 
+.baseline-test {
+    display: flex;
+    align-items: baseline; /* Alineació clau */
+    gap: 0.5rem;
+    background: #eee;
+    padding: 1rem;
+    margin-top: 1rem;
+}
+
+/* Material Icons Showcase */
+.icon-showcase {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+ 
+.icon-box {
+    text-align: center;
+}
+
+/* Variacions de Google Icons (si la font ho permetés) 
+   Nota: La versió Outlined estàndard té menys variabilitat que la Variable Font,
+   però demostrem canvis de mida i estil CSS */
+.material-icons-outlined.md-18 { font-size: 18px; }
+.material-icons-outlined.md-36 { font-size: 36px; }
+.material-icons-outlined.md-48 { font-size: 48px; color: var(--accent); }
+ 
+/* Botons amb icones */
+.btn-icon {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    background: transparent;
+    border: 2px solid var(--primary);
+    color: var(--primary);
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none; /* Per si el botó és un enllaç */
+}
+
+.btn-icon:hover {
+    background: var(--primary);
+    color: white;
+    gap: 12px; /* Transició d'espai */
+}
+
+/* Taula de Colors */
+.color-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+ 
+.color-table th, .color-table td {
+    text-align: left;
+    padding: 1rem;
+    border-bottom: 1px solid #ddd;
+}
+
+.color-swatch {
+    width: 20px;
+    height: 20px;
+    display: inline-block;
+    border-radius: 50%;
+    margin-right: 10px;
+    vertical-align: middle;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 768px) {
+    .navbar {
+        padding: 0 1rem;
+    }
+    .brand {
+        font-size: 1.2rem;
+    }
+    .hero h1 {
+        font-size: 2rem;
+    }
+    .cards-section {
+        flex-direction: column;
+        align-items: center;
+    }
+    .nav-item {
+        padding: 0.3rem 0.5rem;
+        font-size: 0.9rem;
+    }
+}
